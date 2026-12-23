@@ -1,0 +1,1339 @@
+/* ==========================================================================
+   7-Day High-Protein Menu & Tesco Shop — Mobile-First Design System
+   Warm Culinary Editorial Palette · Vanilla CSS
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F3EFE8;
+  --bg-surface-warm: #FBF5EC;
+
+  /* Text */
+  --ink-primary: #1A2421;
+  --ink-secondary: #51605A;
+  --ink-muted: #7B8782;
+
+  /* Brand Accents */
+  --accent-herb: #2D6A4F;
+  --accent-herb-dark: #1F4E3A;
+  --accent-herb-soft: #E6F2EC;
+  --accent-warm: #C46535;
+  --accent-warm-soft: #FCEEE6;
+
+  /* Tesco Shopping Accents */
+  --tesco-blue: #00539F;
+  --tesco-blue-dark: #003D75;
+  --tesco-blue-soft: #EAF2FA;
+  --tesco-red: #EE1C2E;
+
+  /* Borders & Shadows */
+  --border-subtle: rgba(26, 36, 33, 0.08);
+  --border-medium: rgba(26, 36, 33, 0.14);
+  --shadow-card: 0 2px 10px rgba(26, 36, 33, 0.04), 0 1px 2px rgba(26, 36, 33, 0.03);
+  --shadow-elevated: 0 8px 24px rgba(26, 36, 33, 0.08), 0 2px 6px rgba(26, 36, 33, 0.04);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --nav-height: 68px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  background-color: #EFECE6;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Desktop centered phone-friendly container */
+.app-shell {
+  position: relative;
+  max-width: 520px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg-canvas);
+  box-shadow: 0 0 40px rgba(26, 36, 33, 0.06);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Views & Sticky Headers
+   ========================================================================== */
+.view {
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 24px);
+}
+
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: calc(16px + var(--safe-top)) 18px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-herb);
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.protein-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  background: var(--accent-herb-soft);
+  color: var(--accent-herb-dark);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.protein-pill-value {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.protein-pill-label {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Day Strip */
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.day-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px 10px;
+  border-radius: 13px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  min-height: 44px;
+}
+
+.day-pill:active {
+  transform: scale(0.95);
+}
+
+.day-pill.active {
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(26, 36, 33, 0.18);
+}
+
+.day-pill-today-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-warm);
+  margin-top: 4px;
+}
+
+.day-pill.active .day-pill-today-dot {
+  background: #F4A261;
+}
+
+.view-content {
+  padding: 18px 18px 8px;
+}
+
+/* Info Banner */
+.info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-warm);
+  border: 1px solid rgba(196, 101, 53, 0.18);
+  margin-bottom: 18px;
+}
+
+.info-banner-icon {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.info-banner-body strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  margin-bottom: 2px;
+}
+
+.info-banner-body p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.icon-btn-subtle {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  padding: 4px 6px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* Section Headings */
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.section-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.time-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-warm);
+  background: var(--accent-warm-soft);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.muted-meta {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Current Meal Spotlight Card
+   ========================================================================== */
+.spotlight-section {
+  margin-bottom: 24px;
+}
+
+.spotlight-card {
+  position: relative;
+  background: linear-gradient(155deg, #214E3A 0%, #17382A 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-elevated);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.spotlight-card:active {
+  transform: scale(0.985);
+}
+
+.spotlight-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.spotlight-slot-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #B7E4C7;
+}
+
+.spotlight-protein {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.spotlight-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.spotlight-desc {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.5;
+}
+
+.spotlight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.spotlight-time-meta {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+}
+
+.spotlight-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Meal Timeline Cards
+   ========================================================================== */
+.meal-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meal-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.14s ease, border-color 0.18s ease, opacity 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.meal-card:active {
+  transform: scale(0.985);
+}
+
+.meal-card.is-current {
+  border-color: rgba(45, 106, 79, 0.45);
+  background: #FCFEFD;
+}
+
+.meal-card.is-eaten {
+  opacity: 0.68;
+  background: var(--bg-surface-subtle);
+}
+
+.meal-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.meal-slot-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.meal-time-label {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-herb);
+  font-weight: 700;
+}
+
+.meal-now-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-herb-dark);
+  background: var(--accent-herb-soft);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.meal-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meal-protein-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-warm);
+  background: var(--accent-warm-soft);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.meal-eaten-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+
+.meal-eaten-btn.checked {
+  background: var(--accent-herb);
+  border-color: var(--accent-herb);
+  color: #FFFFFF;
+}
+
+.meal-card-body {
+  cursor: pointer;
+}
+
+.meal-card-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.meal-card.is-eaten .meal-card-title {
+  text-decoration: line-through;
+  color: var(--ink-secondary);
+}
+
+.meal-card-summary {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meal-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.meal-card-link {
+  color: var(--accent-herb);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.menu-footer-note {
+  margin-top: 22px;
+  padding: 14px 4px 6px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Scrolling Recipe Detail Page
+   ========================================================================== */
+.recipe-page {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  animation: slideUpIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recipe-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(12px + var(--safe-top)) 14px 12px;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  padding: 8px 10px 8px 4px;
+  border-radius: 10px;
+  min-height: 40px;
+}
+
+.recipe-topbar-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eaten-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  min-height: 36px;
+  transition: all 0.16s ease;
+}
+
+.eaten-toggle-btn.checked {
+  background: var(--accent-herb);
+  border-color: var(--accent-herb);
+  color: #FFFFFF;
+}
+
+.recipe-scroll-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 18px calc(32px + var(--safe-bottom));
+}
+
+.recipe-hero {
+  margin-bottom: 22px;
+}
+
+.recipe-slot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-herb);
+  margin-bottom: 8px;
+}
+
+.recipe-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.recipe-overview {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.recipe-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.recipe-meta-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 11px 10px;
+  text-align: center;
+}
+
+.recipe-meta-val {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 2px;
+}
+
+.recipe-meta-lbl {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.recipe-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.recipe-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.recipe-section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.recipe-section-sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* Interactive Ingredient Checklist */
+.ingredient-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.ingredient-item:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.ingredient-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.8px solid var(--border-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: transparent;
+  transition: all 0.14s ease;
+}
+
+.ingredient-item.checked .ingredient-checkbox {
+  background: var(--accent-herb);
+  border-color: var(--accent-herb);
+  color: #FFFFFF;
+}
+
+.ingredient-text {
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  line-height: 1.45;
+  transition: color 0.14s ease;
+}
+
+.ingredient-item.checked .ingredient-text {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* Preparation Steps */
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-herb-soft);
+  color: var(--accent-herb-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-body {
+  font-size: 0.93rem;
+  color: var(--ink-primary);
+  line-height: 1.55;
+}
+
+/* Chef's Tip */
+.recipe-tip-box {
+  background: var(--bg-surface-warm);
+  border: 1px solid rgba(196, 101, 53, 0.18);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.recipe-tip-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 4px;
+}
+
+.recipe-tip-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+/* Prev / Next Meal Footer inside Recipe Page */
+.recipe-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.pager-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.pager-btn.next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.pager-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pager-dir {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pager-meal {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Tesco Weekend Shopping List View
+   ========================================================================== */
+.shop-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: calc(16px + var(--safe-top)) 18px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.shop-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tesco-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.tesco-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  background: var(--tesco-blue);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border-bottom: 2px solid var(--tesco-red);
+}
+
+.shop-subtitle {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.shop-title {
+  font-size: 1.68rem;
+}
+
+.text-action-btn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tesco-blue);
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--tesco-blue-soft);
+  margin-top: 4px;
+}
+
+.shop-progress-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.shop-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+}
+
+.shop-progress-text {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.shop-progress-pct {
+  font-weight: 700;
+  color: var(--tesco-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 7px;
+  background: var(--bg-surface-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 11px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--tesco-blue) 0%, #2679C9 100%);
+  border-radius: var(--radius-pill);
+  transition: width 0.25s ease;
+}
+
+.shop-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-surface-subtle);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  transition: all 0.15s ease;
+}
+
+.filter-pill.active {
+  background: var(--tesco-blue);
+  color: #FFFFFF;
+}
+
+.storage-tip-card {
+  background: var(--tesco-blue-soft);
+  border: 1px solid rgba(0, 83, 159, 0.14);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  margin-bottom: 14px;
+}
+
+.storage-tip-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: var(--tesco-blue-dark);
+  margin-bottom: 4px;
+}
+
+.storage-tip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tesco-red);
+}
+
+.storage-tip-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+}
+
+/* Add Custom Item */
+.custom-item-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.custom-item-input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  outline: none;
+  min-height: 44px;
+}
+
+.custom-item-input:focus {
+  border-color: var(--tesco-blue);
+}
+
+.custom-item-add-btn {
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--tesco-blue);
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+/* Aisle Sections */
+.shop-aisles-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aisle-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.aisle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  background: var(--bg-surface-subtle);
+  width: 100%;
+  text-align: left;
+}
+
+.aisle-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.aisle-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--tesco-blue);
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 83, 159, 0.16);
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+.aisle-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.aisle-count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.aisle-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shop-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 15px;
+  border-top: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.shop-item:active {
+  background: var(--bg-surface-subtle);
+}
+
+.shop-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--border-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: transparent;
+  transition: all 0.14s ease;
+}
+
+.shop-item.checked .shop-checkbox {
+  background: var(--tesco-blue);
+  border-color: var(--tesco-blue);
+  color: #FFFFFF;
+}
+
+.shop-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shop-item-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.shop-item.checked .shop-item-name {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.shop-item-qty {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tesco-blue);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.shop-item.checked .shop-item-qty {
+  color: var(--ink-muted);
+}
+
+.shop-item-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+.optional-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-warm);
+  background: var(--accent-warm-soft);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.delete-custom-btn {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+
+.shop-empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.shop-empty-state h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.shop-empty-state p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Bottom Navigation Bar
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-subtle);
+  padding: 8px 12px calc(8px + var(--safe-bottom));
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.nav-item.active {
+  color: var(--accent-herb);
+}
+
+.nav-item[data-view="shop"].active {
+  color: var(--tesco-blue);
+}
+
+.nav-icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -5px;
+  right: -11px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--tesco-blue);
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-badge.done {
+  background: var(--accent-herb);
+}

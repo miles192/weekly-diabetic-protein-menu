@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -91,7 +91,7 @@
 
         <div class="shop-progress-card">
           <div class="shop-progress-row">
-            <span id="shop-progress-text" class="shop-progress-text">0 of 42 items in trolley</span>
+            <span id="shop-progress-text" class="shop-progress-text">0 of 51 items in trolley</span>
             <span id="shop-progress-pct" class="shop-progress-pct">0%</span>
           </div>
           <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shop-progress-bar">
@@ -138,7 +138,7 @@
     </main>
 
     <!-- ==================== SCROLLING RECIPE DETAIL PAGE ==================== -->
-    <section id="view-recipe" class="recipe-page" aria-label="Meal Recipe and Preparation" hidden>
+    <section id="view-recipe" class="recipe-page hidden" aria-label="Meal Recipe and Preparation" hidden>
       <header class="recipe-topbar">
         <button type="button" id="recipe-back-btn" class="back-btn" aria-label="Back to menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -146,10 +146,10 @@
           </svg>
           <span>Menu</span>
         </button>
-        <div class="recipe-topbar-meta" id="recipe-topbar-meta">Monday · Breakfast</div>
+        <div class="recipe-topbar-meta" id="recipe-topbar-meta"></div>
         <button type="button" id="recipe-eaten-btn" class="eaten-toggle-btn" aria-pressed="false">
           <span class="eaten-check-icon" aria-hidden="true">✓</span>
-          <span id="recipe-eaten-label">Done</span>
+          <span id="recipe-eaten-label">Mark Done</span>
         </button>
       </header>
 
@@ -177,14 +177,14 @@
             <circle cx="20" cy="21" r="1" />
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
           </svg>
-          <span id="nav-shop-badge" class="nav-badge" aria-label="Items remaining">42</span>
+          <span id="nav-shop-badge" class="nav-badge" aria-label="Items remaining">51</span>
         </div>
         <span>Tesco Shop</span>
       </button>
     </nav>
   </div>
 
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

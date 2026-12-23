@@ -44,14 +44,20 @@
   }
 
   function formatTime24(date = new Date()) {
-    return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    try {
+      return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    } catch {
+      const h = String(date.getHours()).padStart(2, '0');
+      const m = String(date.getMinutes()).padStart(2, '0');
+      return `${h}:${m}`;
+    }
   }
 
-  function getWeekStamp() {
-    const now = new Date();
+  function getWeekStamp(now = new Date()) {
     const start = new Date(now.getFullYear(), 0, 1);
+    const startMondayOffset = (start.getDay() + 6) % 7; // Mon=0 ... Sun=6
     const diffDays = Math.floor((now - start) / 86400000);
-    const week = Math.ceil((diffDays + start.getDay() + 1) / 7);
+    const week = Math.floor((diffDays + startMondayOffset) / 7) + 1;
     return `${now.getFullYear()}-W${week}`;
   }
 
@@ -176,6 +182,8 @@
 
     els.viewMenu.hidden = !isMenu;
     els.viewShop.hidden = isMenu;
+    els.viewMenu.classList.toggle('view-active', isMenu);
+    els.viewShop.classList.toggle('view-active', !isMenu);
 
     els.navMenu.classList.toggle('active', isMenu);
     els.navShop.classList.toggle('active', !isMenu);
@@ -190,7 +198,7 @@
       renderShopView();
     }
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }
 
   /* ========================================================================
@@ -431,6 +439,8 @@
     `;
 
     els.viewRecipe.hidden = false;
+    els.viewRecipe.classList.remove('hidden');
+    els.viewRecipe.classList.add('is-open');
     els.recipeScrollBody.scrollTop = 0;
     document.body.style.overflow = 'hidden';
 
@@ -440,12 +450,14 @@
   }
 
   function closeRecipe(fromPopState = false) {
-    if (!state.activeRecipe) return;
+    const wasOpen = Boolean(state.activeRecipe);
     state.activeRecipe = null;
+    els.viewRecipe.classList.remove('is-open');
+    els.viewRecipe.classList.add('hidden');
     els.viewRecipe.hidden = true;
     document.body.style.overflow = '';
 
-    if (!fromPopState && history.state && history.state.recipe) {
+    if (wasOpen && !fromPopState && history.state && history.state.recipe) {
       history.back();
     }
   }
@@ -725,16 +737,52 @@
     }
   });
 
-  /* ========================================================================
-     Initialization & Live Clock Refresh
-     ======================================================================== */
-  renderMenuView();
-  updateShopCounts();
+  // Keyboard accessibility for custom interactive elements and Escape to close recipe
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.activeRecipe) {
+      closeRecipe(false);
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT' || e.target.tagName === 'A') {
+        return;
+      }
+      const target = e.target.closest('[role="button"], [role="checkbox"]');
+      if (target) {
+        e.preventDefault();
+        target.click();
+      }
+    }
+  });
 
-  // Refresh time-aware meal highlight every 60 seconds
-  setInterval(() => {
+  /* ========================================================================
+     Initialization, Midnight Rollover & Live Clock Refresh
+     ======================================================================== */
+  let lastTodayId = getTodayDayId();
+
+  function refreshClockState() {
+    const currentTodayId = getTodayDayId();
+    if (currentTodayId !== lastTodayId) {
+      if (state.selectedDayId === lastTodayId) {
+        state.selectedDayId = currentTodayId;
+      }
+      lastTodayId = currentTodayId;
+      state.eatenMeals = loadEatenMeals();
+    }
     if (state.activeView === 'menu' && !state.activeRecipe) {
       renderMenuView();
     }
-  }, 60000);
+  }
+
+  closeRecipe(true);
+  renderMenuView();
+  updateShopCounts();
+
+  // Refresh time-aware meal highlight every 60 seconds and immediately when returning to the app
+  setInterval(refreshClockState, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      refreshClockState();
+    }
+  });
 })();

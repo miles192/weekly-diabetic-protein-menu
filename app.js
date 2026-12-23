@@ -71,6 +71,15 @@
     return {};
   }
 
+  function loadDismissedDefrost() {
+    const saved = loadJSON(STORAGE_KEYS.bannerDismissed, null);
+    const stamp = getWeekStamp();
+    if (saved && saved.week === stamp && saved.days) {
+      return saved.days;
+    }
+    return {};
+  }
+
   const state = {
     activeView: 'menu', // 'menu' | 'shop'
     selectedDayId: getTodayDayId(),
@@ -81,7 +90,7 @@
     eatenMeals: loadEatenMeals(),
     recipeIngredients: loadJSON(STORAGE_KEYS.recipeIngredients, {}),
     collapsedAisles: {},
-    bannerDismissed: loadJSON(STORAGE_KEYS.bannerDismissed, false)
+    dismissedDefrost: loadDismissedDefrost()
   };
 
   /* ========================================================================
@@ -101,6 +110,8 @@
     dayProteinSummary: document.getElementById('day-protein-summary'),
     dayStrip: document.getElementById('day-strip'),
     storageBanner: document.getElementById('storage-banner'),
+    storageBannerTitle: document.getElementById('storage-banner-title'),
+    storageBannerText: document.getElementById('storage-banner-text'),
     dismissStorageBanner: document.getElementById('dismiss-storage-banner'),
     spotlightSection: document.getElementById('now-spotlight-section'),
     spotlightHeading: document.getElementById('spotlight-heading'),
@@ -248,8 +259,13 @@
 
     renderDayStrip();
 
-    // Context-aware Thursday/Friday thaw reminder
-    const showBanner = !state.bannerDismissed && (day.id === 'thursday' || day.id === 'friday');
+    // Per-day defrost reminder at the top of the menu page
+    const reminder = day.defrostReminder;
+    const showBanner = Boolean(reminder) && !state.dismissedDefrost[day.id];
+    if (showBanner) {
+      els.storageBannerTitle.textContent = reminder.title;
+      els.storageBannerText.textContent = reminder.text;
+    }
     els.storageBanner.classList.toggle('hidden', !showBanner);
 
     // Current Meal Spotlight (shown on Today)
@@ -551,6 +567,7 @@
                             ${item.qty ? `<span class="shop-item-qty">${escapeHtml(item.qty)}</span>` : ''}
                           </div>
                           <div class="shop-item-meta">
+                            ${item.freezeNote ? `<span class="freeze-tag">❄️ (${escapeHtml(item.freezeNote)})</span>` : ''}
                             ${item.optional ? '<span class="optional-tag">Optional</span>' : ''}
                             ${item.meals ? `<span>${escapeHtml(item.meals)}</span>` : ''}
                           </div>
@@ -609,10 +626,13 @@
     renderMenuView();
   });
 
-  // Dismiss Storage Banner
+  // Dismiss Defrost Banner (per day, resets weekly)
   els.dismissStorageBanner.addEventListener('click', () => {
-    state.bannerDismissed = true;
-    saveJSON(STORAGE_KEYS.bannerDismissed, true);
+    state.dismissedDefrost[state.selectedDayId] = true;
+    saveJSON(STORAGE_KEYS.bannerDismissed, {
+      week: getWeekStamp(),
+      days: state.dismissedDefrost
+    });
     els.storageBanner.classList.add('hidden');
   });
 
@@ -768,6 +788,7 @@
       }
       lastTodayId = currentTodayId;
       state.eatenMeals = loadEatenMeals();
+      state.dismissedDefrost = loadDismissedDefrost();
     }
     if (state.activeView === 'menu' && !state.activeRecipe) {
       renderMenuView();

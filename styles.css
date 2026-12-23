@@ -1252,6 +1252,19 @@ button {
   border-radius: 5px;
 }
 
+.freeze-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--tesco-blue-dark);
+  background: var(--tesco-blue-soft);
+  border: 1px solid rgba(0, 83, 159, 0.16);
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+
 .delete-custom-btn {
   font-size: 0.82rem;
   color: var(--ink-muted);

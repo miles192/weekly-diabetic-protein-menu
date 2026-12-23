@@ -110,7 +110,12 @@ button {
    Views & Sticky Headers
    ========================================================================== */
 .view {
+  display: none;
   padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 24px);
+}
+
+.view.view-active {
+  display: block;
 }
 
 .top-header {
@@ -552,15 +557,19 @@ button {
    Scrolling Recipe Detail Page
    ========================================================================== */
 .recipe-page {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 50;
   max-width: 520px;
   margin: 0 auto;
   background: var(--bg-canvas);
-  display: flex;
   flex-direction: column;
   animation: slideUpIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.recipe-page.is-open {
+  display: flex;
 }
 
 @keyframes slideUpIn {

@@ -44,7 +44,13 @@
   }
 
   function formatTime24(date = new Date()) {
-    return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    try {
+      return date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    } catch {
+      const h = String(date.getHours()).padStart(2, '0');
+      const m = String(date.getMinutes()).padStart(2, '0');
+      return `${h}:${m}`;
+    }
   }
 
   function getWeekStamp() {
@@ -176,6 +182,8 @@
 
     els.viewMenu.hidden = !isMenu;
     els.viewShop.hidden = isMenu;
+    els.viewMenu.classList.toggle('view-active', isMenu);
+    els.viewShop.classList.toggle('view-active', !isMenu);
 
     els.navMenu.classList.toggle('active', isMenu);
     els.navShop.classList.toggle('active', !isMenu);
@@ -190,7 +198,7 @@
       renderShopView();
     }
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }
 
   /* ========================================================================
@@ -431,6 +439,8 @@
     `;
 
     els.viewRecipe.hidden = false;
+    els.viewRecipe.classList.remove('hidden');
+    els.viewRecipe.classList.add('is-open');
     els.recipeScrollBody.scrollTop = 0;
     document.body.style.overflow = 'hidden';
 
@@ -440,12 +450,14 @@
   }
 
   function closeRecipe(fromPopState = false) {
-    if (!state.activeRecipe) return;
+    const wasOpen = Boolean(state.activeRecipe);
     state.activeRecipe = null;
+    els.viewRecipe.classList.remove('is-open');
+    els.viewRecipe.classList.add('hidden');
     els.viewRecipe.hidden = true;
     document.body.style.overflow = '';
 
-    if (!fromPopState && history.state && history.state.recipe) {
+    if (wasOpen && !fromPopState && history.state && history.state.recipe) {
       history.back();
     }
   }
@@ -725,9 +737,25 @@
     }
   });
 
+  // Keyboard accessibility for custom interactive elements and Escape to close recipe
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.activeRecipe) {
+      closeRecipe(false);
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      const target = e.target.closest('[role="button"], [role="checkbox"]');
+      if (target && target.tagName !== 'BUTTON') {
+        e.preventDefault();
+        target.click();
+      }
+    }
+  });
+
   /* ========================================================================
      Initialization & Live Clock Refresh
      ======================================================================== */
+  closeRecipe(true);
   renderMenuView();
   updateShopCounts();
 

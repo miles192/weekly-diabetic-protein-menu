@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -37,12 +37,12 @@
       </header>
 
       <div class="view-content">
-        <!-- Context-aware storage reminder (shown on Thu/Fri or toggleable) -->
-        <aside id="storage-banner" class="info-banner hidden" aria-label="Prep reminder">
+        <!-- Context-aware defrost reminder (shown on days items move from freezer to fridge) -->
+        <aside id="storage-banner" class="info-banner hidden" aria-label="Defrost reminder">
           <div class="info-banner-icon" aria-hidden="true">❄️</div>
           <div class="info-banner-body">
-            <strong>Thaw Reminder</strong>
-            <p>Move frozen pre-cooked chicken &amp; turkey packs to the fridge Thursday evening to thaw overnight for Fri–Sun.</p>
+            <strong id="storage-banner-title">Defrost Tonight (Move to Fridge)</strong>
+            <p id="storage-banner-text"></p>
           </div>
           <button type="button" id="dismiss-storage-banner" class="icon-btn-subtle" aria-label="Dismiss reminder">✕</button>
         </aside>
@@ -68,7 +68,7 @@
         </section>
 
         <footer class="menu-footer-note">
-          <p>High-protein UK menu (105–130g/day) · Quick 5–12 min lunches · Free of fish, shellfish, cheese &amp; boiled eggs.</p>
+          <p>High-protein UK menu (105–119g/day) · Freshness-ordered for weekend Tesco shops · Free of fish, shellfish, cheese &amp; boiled eggs.</p>
         </footer>
       </div>
     </main>
@@ -91,7 +91,7 @@
 
         <div class="shop-progress-card">
           <div class="shop-progress-row">
-            <span id="shop-progress-text" class="shop-progress-text">0 of 51 items in trolley</span>
+            <span id="shop-progress-text" class="shop-progress-text">0 of 52 items in trolley</span>
             <span id="shop-progress-pct" class="shop-progress-pct">0%</span>
           </div>
           <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shop-progress-bar">
@@ -112,9 +112,9 @@
         <aside class="storage-tip-card" aria-label="Weekend shop storage tip">
           <div class="storage-tip-header">
             <span class="storage-tip-dot" aria-hidden="true"></span>
-            <strong>Weekend Shop Storage Tip</strong>
+            <strong>Weekend Freeze &amp; Fridge Plan</strong>
           </div>
-          <p>Check use-by dates on <strong>pre-cooked chicken &amp; turkey</strong>: keep 2–3 packs in the fridge for Mon–Thu and freeze the rest for Fri–Sun (move to fridge Thursday evening to thaw). Freeze half your loaf of rye/Burgen bread to keep it fresh.</p>
+          <p><strong>Keep chilled (Mon–Wed):</strong> raw chicken fillets, beef mince, lean ham, 2 packs cooked chicken, 1 pack cooked turkey, fresh coriander, raspberries &amp; pak choi.<br /><strong>Freeze on weekend:</strong> turkey mince &amp; 1 pack cooked turkey <em>(till Wed)</em>, pork tenderloin &amp; 2–3 packs cooked chicken <em>(till Thu)</em>, steak <em>(till Sat)</em>, and half your loaf of rye/Burgen bread. Daily defrost reminders appear at the top of the Menu.</p>
         </aside>
 
         <!-- Quick Add Custom Item -->
@@ -177,14 +177,14 @@
             <circle cx="20" cy="21" r="1" />
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
           </svg>
-          <span id="nav-shop-badge" class="nav-badge" aria-label="Items remaining">51</span>
+          <span id="nav-shop-badge" class="nav-badge" aria-label="Items remaining">52</span>
         </div>
         <span>Tesco Shop</span>
       </button>
     </nav>
   </div>
 
-  <script src="./data.js?v=2"></script>
-  <script src="./app.js?v=2"></script>
+  <script src="./data.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
